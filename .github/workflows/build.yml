@@ -11,6 +11,9 @@ permissions:
 jobs:
   build-exe:
     runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: handover-studio
 
     steps:
       - name: Checkout repository
@@ -35,6 +38,6 @@ jobs:
           tag_name: v1.0.${{ github.run_number }}
           name: Handover Studio v1.0.${{ github.run_number }}
           files: |
-            dist/*.exe
-            dist/**/*.exe
-            out/**/*.exe
+            handover-studio/dist/*.exe
+            handover-studio/dist/**/*.exe
+            handover-studio/out/**/*.exe
