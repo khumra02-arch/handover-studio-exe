@@ -1,43 +1,6 @@
-name: Build & Release Windows EXE
-
-on:
-  push:
-    branches: [ "main" ]
-  workflow_dispatch:
-
-permissions:
-  contents: write
-
-jobs:
-  build-exe:
-    runs-on: windows-latest
-    defaults:
-      run:
-        working-directory: handover-studio
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-
-      - name: Install dependencies
-        run: npm install
-
-      - name: Build Windows EXE
-        run: npm run dist
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Find & Upload EXE to GitHub Release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: v1.0.${{ github.run_number }}
-          name: Handover Studio v1.0.${{ github.run_number }}
-          files: |
-            handover-studio/dist/*.exe
-            handover-studio/dist/**/*.exe
-            handover-studio/out/**/*.exe
+git init
+git add .
+git commit -m "Handover Studio"
+git branch -M main
+git remote add origin https:https://github.com/khumra02-arch/handover-studio-exe.git
+git push -u origin main
